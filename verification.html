@@ -1,0 +1,20 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Confirmation e-mail — RELANCIA</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="auth-main"><section class="auth-card"><div class="brand" style="color:#101c35;margin-bottom:30px"><span class="brand-mark">R</span> RELANCIA</div><h2>Confirmation de votre adresse</h2><p class="sub" id="intro">Vérification du lien reçu par e-mail…</p><div id="message" class="msg show" role="status" aria-live="polite">Vérification en cours…</div><button id="resend" class="btn btn-block" style="display:none">Renvoyer le lien de confirmation</button><a id="continue" class="btn btn-block" href="connexion.html" style="display:none">Continuer vers la connexion →</a><div class="auth-links"><a href="connexion.html">Retour à la connexion</a></div><div class="smallprint">Le commerce avance, les clients reviennent.</div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script><script src="appwrite.js"></script>
+<script>
+const p=new URLSearchParams(location.search),userId=p.get("userId"),secret=p.get("secret"),m=document.getElementById("message"),c=document.getElementById("continue"),r=document.getElementById("resend"),intro=document.getElementById("intro");
+function show(t,err=false){m.textContent=t;m.className="msg show"+(err?" error":"");}
+function offerResend(){r.style.display="inline-flex";c.style.display="inline-flex";c.textContent="Retour à la connexion";}
+(async()=>{
+ try{
+  if(userId&&secret){await RELANCIA.account.updateVerification({userId,secret});show("Adresse e-mail vérifiée avec succès.");intro.textContent="Votre adresse e-mail est maintenant confirmée. Vous pouvez poursuivre la sécurisation de votre compte.";c.href="securite.html";c.textContent="Continuer vers la sécurité →";c.style.display="inline-flex";return;}
+  const user=await RELANCIA.account.get();
+  if(user.emailVerification){show("Votre adresse e-mail est déjà vérifiée.");intro.textContent="La confirmation de votre adresse est terminée.";c.href="securite.html";c.textContent="Continuer vers la sécurité →";c.style.display="inline-flex";}
+  else{show("Votre adresse n’est pas encore vérifiée. Vous pouvez demander un nouveau lien.",true);intro.textContent="Le lien est absent ou a expiré.";offerResend();}
+ }catch(e){
+  try{const user=await RELANCIA.account.get();if(user.emailVerification){show("Votre adresse e-mail est déjà vérifiée.");intro.textContent="La confirmation de votre adresse est terminée.";c.href="securite.html";c.textContent="Continuer vers la sécurité →";c.style.display="inline-flex";}else{show("Le lien n’a pas pu être validé. Connectez-vous pour demander un nouveau lien de confirmation.",true);intro.textContent="Le lien peut être expiré ou incomplet.";c.href="connexion.html";c.textContent="Aller à la connexion";c.style.display="inline-flex";}}
+  catch(_){show("Le lien n’a pas pu être validé. Connectez-vous à votre compte pour demander un nouveau lien.",true);intro.textContent="La session n’est pas disponible ou le lien est expiré.";c.href="connexion.html";c.textContent="Aller à la connexion";c.style.display="inline-flex";}
+ }
+})();
+r.addEventListener("click",async()=>{r.disabled=true;try{const user=await RELANCIA.account.get();if(user.emailVerification){show("Votre adresse e-mail est déjà vérifiée.");r.style.display="none";c.href="securite.html";c.textContent="Continuer vers la sécurité →";return;}await RELANCIA.account.createVerification({url:"https://warelance8.mkmultiservice24.workers.dev/verification.html"});show("Un nouveau lien de confirmation vient d’être envoyé. Consultez votre boîte de réception et vos courriers indésirables.");r.style.display="none";}catch(e){show("Impossible de renvoyer le lien : "+(e.message||"Connectez-vous puis réessayez."),true);}finally{r.disabled=false;}});
+</script></body></html>

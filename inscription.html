@@ -1,73 +1,36 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inscription — WA-RELANCE</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f3f7f3;font:16px Arial,sans-serif;color:#20332a}
-    .card{width:100%;max-width:460px;background:#fff;padding:32px;border-radius:16px;box-shadow:0 8px 30px #00000010}
-    h1{text-align:center;color:#14583d;margin:0 0 8px}h1 span{color:#f28c28}p{text-align:center;color:#68766e}
-    label{display:block;margin:16px 0 7px}input{width:100%;padding:13px;border:1px solid #d7dfd9;border-radius:8px;font-size:16px}
-    button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:8px;background:#176b3a;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-    button:disabled{opacity:.6;cursor:wait}#message{min-height:22px;font-size:14px;line-height:1.5}
-    a{color:#176b3a}footer{text-align:center;font-size:12px;color:#7a857e;margin-top:24px}
-  </style>
-</head>
-<body>
-  <main class="card">
-    <h1>WA-<span>RELANCE</span></h1>
-    <p>Créez votre espace professionnel</p>
-    <form id="signupForm">
-      <label for="name">Nom complet</label>
-      <input id="name" type="text" autocomplete="name" required placeholder="Votre nom complet">
-      <label for="store">Nom de votre commerce</label>
-      <input id="store" type="text" required placeholder="Nom de votre commerce">
-      <label for="email">Adresse e-mail</label>
-      <input id="email" type="email" autocomplete="email" required placeholder="Votre adresse e-mail">
-      <label for="password">Mot de passe</label>
-      <input id="password" type="password" autocomplete="new-password" minlength="8" required placeholder="8 caractères minimum">
-      <button id="submitButton" type="submit">Créer mon compte</button>
-    </form>
-    <p id="message" role="status" aria-live="polite"></p>
-    <p>Vous avez déjà un compte ? <a href="connexion.html">Se connecter</a></p>
-    <footer>© KONE MULTI-SERVICE</footer>
-  </main>
-  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
-  <script src="appwrite.js"></script>
-  <script>
-    document.getElementById("signupForm").addEventListener("submit", async function (event) {
-      event.preventDefault();
-      const button = document.getElementById("submitButton");
-      const message = document.getElementById("message");
-      const name = document.getElementById("name").value.trim();
-      const storeName = document.getElementById("store").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      button.disabled = true;
-      message.style.color = "#14583d";
-      message.textContent = "Création du compte en cours...";
-      try {
-        await window.WAAppwrite.account.create({
-          userId: window.WAAppwrite.ID.unique(),
-          email,
-          password,
-          name
-        });
-        await window.WAAppwrite.account.createEmailPasswordSession({ email, password });
-        try {
-          await window.WAAppwrite.account.updatePrefs({ prefs: { store_name: storeName } });
-        } catch (prefsError) {
-          console.warn("Le compte est créé, mais le nom du commerce n'a pas pu être enregistré dans les préférences.", prefsError);
-        }
-        message.textContent = "Compte créé. Ouverture de votre espace...";
-        window.location.replace("tableau.html");
-      } catch (error) {
-        message.style.color = "#b42318";
-        message.textContent = "Inscription impossible : " + (error.message || "Veuillez vérifier les informations.");
-        button.disabled = false;
-      }
-    });
-  </script>
-</body>
-</html>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Créer un compte — RELANCIA</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="auth-shell"><aside class="auth-aside"><div class="brand"><span class="brand-mark">R</span> RELANCIA</div><div class="aside-copy"><div class="eyebrow">Votre activité mérite mieux</div><h1>Tout votre commerce, au même endroit.</h1><p>Créez votre espace RELANCIA pour organiser votre clientèle et suivre votre activité.</p></div><div class="aside-foot">Une solution KONE MULTI-SERVICE</div></aside>
+<main class="auth-main"><section class="auth-card"><div class="brand" style="color:#101c35;margin-bottom:26px"><span class="brand-mark">R</span> RELANCIA</div><h2>Créer votre espace</h2><p class="sub">Quelques informations pour démarrer.</p>
+<form id="signupForm">
+<div class="field"><label for="name">Nom complet</label><input id="name" autocomplete="name" required placeholder="Votre nom et prénom"></div>
+<div class="field"><label for="store">Nom du commerce</label><input id="store" required placeholder="Ex. Boutique Élégance"></div>
+<div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required placeholder="exemple@domaine.com"></div>
+<div class="field"><label for="phone">Téléphone pour les codes de sécurité</label><input id="phone" type="tel" autocomplete="tel" value="+225 " required placeholder="+225 07 00 00 00 00"><div class="hint">Format international requis, par exemple +225 07 00 00 00 00.</div></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" type="password" minlength="8" autocomplete="new-password" required placeholder="8 caractères minimum"></div>
+<button class="btn btn-block" id="submitBtn">Créer mon compte →</button></form>
+<div id="message" class="msg" role="status" aria-live="polite"></div><div id="successPanel" class="notice" style="display:none"><strong>Votre inscription est enregistrée.</strong><p id="successDetails" style="margin:8px 0 0">Un lien de confirmation a été envoyé à votre adresse e-mail. Vérifiez aussi les courriers indésirables. Après la confirmation de votre e-mail, RELANCIA vous guidera pour vérifier votre téléphone. Si vous ne recevez pas le premier SMS, vous pourrez demander un nouvel envoi depuis cette étape.</p><a id="continueSecurity" class="btn btn-block" href="securite.html" style="margin-top:14px">Continuer vers la sécurité →</a></div><div class="auth-links">Vous avez déjà un compte ? <a href="connexion.html">Se connecter</a></div><div class="smallprint">Votre adresse e-mail devra être confirmée avant l’activation du code SMS.</div></section></main></div>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script><script src="appwrite.js"></script>
+<script>
+const form=document.getElementById("signupForm"),btn=document.getElementById("submitBtn"),msg=document.getElementById("message"),successPanel=document.getElementById("successPanel");
+function show(t,err=false){msg.textContent=t;msg.className="msg show"+(err?" error":"");}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ const name=document.getElementById("name").value.trim(),store=document.getElementById("store").value.trim(),email=document.getElementById("email").value.trim(),phone=document.getElementById("phone").value.replace(/\s+/g,""),password=document.getElementById("password").value;
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){show("Le numéro doit être au format international, avec + et l’indicatif du pays.",true);return;}
+ btn.disabled=true;show("Création de votre compte…");
+ let accountCreated=false;
+ try{
+  await RELANCIA.account.create({userId:RELANCIA.ID.unique(),email,password,name}); accountCreated=true;
+  await RELANCIA.account.createEmailPasswordSession({email,password});
+  await RELANCIA.account.updatePrefs({prefs:{store_name:store,pending_phone:phone}});
+  let emailSent=true;
+  try{await RELANCIA.account.createVerification({url:"https://warelance8.mkmultiservice24.workers.dev/verification.html"});}catch(mailError){emailSent=false;show("Votre compte est créé, mais l’envoi du lien n’a pas abouti. Vous pourrez le redemander sur l’étape suivante.",true);}
+  form.style.display="none";successPanel.style.display="block";
+  if(emailSent)show("Inscription réussie ! Consultez votre e-mail pour confirmer votre adresse.");
+  else document.getElementById("successDetails").textContent="Votre compte est créé, mais le premier e-mail n’a pas pu être envoyé. Continuez vers la sécurité puis utilisez le bouton de renvoi du lien. Après confirmation de l’e-mail, vous pourrez vérifier le téléphone et demander un nouvel SMS si nécessaire.";
+ }catch(err){
+  if(accountCreated){show("Votre compte a été créé, mais la connexion automatique n’a pas abouti. Connectez-vous pour reprendre la vérification. Détail : "+(err.message||"Erreur inconnue."),true);btn.disabled=false;}
+  else{show("Inscription impossible : "+(err.message||"Veuillez vérifier les informations."),true);btn.disabled=false;}
+ }
+});
+</script></body></html>

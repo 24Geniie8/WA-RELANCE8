@@ -1,0 +1,16 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code de sécurité — RELANCIA</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="auth-main"><section class="auth-card"><div class="brand" style="color:#101c35;margin-bottom:28px"><span class="brand-mark">R</span> RELANCIA</div><div class="eyebrow">Vérification en deux étapes</div><h2>Confirmez votre connexion</h2><p class="sub">Saisissez le code envoyé par SMS au numéro vérifié de votre compte.</p>
+<div class="field"><label for="otp">Code de sécurité</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Code reçu par SMS"></div>
+<button class="btn btn-block" id="verifyBtn">Vérifier le code →</button><button class="btn btn-outline btn-block" id="recoveryBtn">Utiliser un code de récupération</button>
+<div id="message" class="msg" role="status"></div><div class="auth-links"><a href="connexion.html">Annuler et revenir à la connexion</a></div><div class="smallprint">Ne communiquez ce code à personne.</div></section></main>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script><script src="appwrite.js"></script>
+<script>
+const $=id=>document.getElementById(id),msg=$("message");let challengeId=sessionStorage.getItem("relancia_mfa_challenge"),factor="phone";
+function say(t,err=false){msg.textContent=t;msg.className="msg show"+(err?" error":"");}
+async function ensureChallenge(){if(!challengeId){const c=await RELANCIA.account.createMfaChallenge({factor});challengeId=c.$id;sessionStorage.setItem("relancia_mfa_challenge",challengeId);}return challengeId;}
+async function finish(){try{await RELANCIA.account.get();sessionStorage.removeItem("relancia_mfa_challenge");location.replace("tableau.html");}catch(e){if(e.type==="user_more_factors_required"){say("Une étape de sécurité supplémentaire est encore nécessaire.",true);}else{say("Vérification incomplète : "+(e.message||"Réessayez."),true);}}}
+async function submitCode(){const otp=$("otp").value.trim();if(!otp){say("Saisissez le code reçu.",true);return;}try{await ensureChallenge();await RELANCIA.account.updateMfaChallenge({challengeId,otp});say("Code accepté. Ouverture de votre espace…");await finish();}catch(e){say("Code refusé : "+(e.message||"Vérifiez le code et réessayez."),true);}}
+$("verifyBtn").addEventListener("click",submitCode);$("otp").addEventListener("keydown",e=>{if(e.key==="Enter")submitCode();});
+$("recoveryBtn").addEventListener("click",async()=>{const code=prompt("Saisissez un code de récupération enregistré lors de l’activation de la sécurité :");if(!code)return;try{factor="recoverycode";challengeId=null;sessionStorage.removeItem("relancia_mfa_challenge");await ensureChallenge();await RELANCIA.account.updateMfaChallenge({challengeId,otp:code.trim()});say("Code de récupération accepté. Ouverture de votre espace…");await finish();}catch(e){say("Code de récupération refusé : "+(e.message||"Vérifiez le code."),true);}});
+(async()=>{try{await ensureChallenge();}catch(e){say("Impossible d’envoyer le code SMS : "+(e.message||"Vérifiez la configuration SMS Appwrite."),true);}})();
+</script></body></html>

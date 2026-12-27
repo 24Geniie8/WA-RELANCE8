@@ -1,18 +1,7 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WA-RELANCE</title>
-</head>
-<body>
-  <p>Ouverture de WA-RELANCE...</p>
-  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
-  <script src="appwrite.js"></script>
-  <script>
-    window.WAAppwrite.account.get()
-      .then(() => window.location.replace("tableau.html"))
-      .catch(() => window.location.replace("connexion.html"));
-  </script>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c35"><title>RELANCIA — Votre commerce, mieux suivi</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="auth-main"><div class="auth-card"><div class="brand" style="color:#101c35;margin-bottom:28px"><span class="brand-mark">R</span> RELANCIA</div><h2>Votre commerce avance.</h2><p class="sub">Ouverture de votre espace sécurisé…</p></div></main>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script><script src="appwrite.js"></script>
+<script>
+(async()=>{try{const u=await RELANCIA.account.get();if(!u.emailVerification){location.replace("securite.html");return;}if(!u.mfa){location.replace("securite.html");return;}location.replace("tableau.html");}catch(e){if(e.type==="user_more_factors_required"){location.replace("connexion.html?mfa=1");return;}location.replace("connexion.html");}})();
+</script></body></html>

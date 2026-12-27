@@ -1,43 +1,74 @@
-WA-RELANCE — PREMIÈRE ÉTAPE APPWRITE
-====================================
+RELANCIA — PACK DE REFONTE ET AUTHENTIFICATION
+==============================================
 
-Contenu du pack
----------------
-- index.html       : dirige vers le tableau de bord si une session existe, sinon vers la connexion.
-- connexion.html   : connexion par e-mail et mot de passe.
-- inscription.html : création du compte et ouverture de session.
-- tableau.html     : page d'accueil protégée et déconnexion.
-- appwrite.js      : configuration commune Appwrite.
+Marque affichée : RELANCIA
+Signature : Le commerce avance, les clients reviennent.
+Propriétaire : KONE MULTI-SERVICE
 
-Configuration déjà intégrée
-----------------------------
-Project ID : 6b312236003734577119
-Endpoint   : https://fra.cloud.appwrite.io/v1
-Domaine autorisé dans Appwrite : warelance.mkmultiservice24.workers.dev
+FICHIERS
+--------
+index.html          Point d'entrée du site.
+connexion.html      Connexion e-mail + mot de passe.
+inscription.html    Création du compte.
+verification.html   Confirmation du lien envoyé par e-mail.
+securite.html       Vérification du téléphone et activation MFA.
+challenge.html      Code SMS ou code de récupération à la connexion.
+tableau.html        Tableau de bord protégé.
+appwrite.js         Configuration Appwrite.
+styles.css          Design partagé.
 
-Le SDK Web Appwrite est chargé depuis le CDN officiel, comme dans le guide Appwrite :
-https://appwrite.io/docs/quick-starts/web
+CONFIGURATION TECHNIQUE DÉJÀ INSÉRÉE
+------------------------------------
+Endpoint Appwrite : https://fra.cloud.appwrite.io/v1
+Project ID        : 6b312236003734577119
+SDK navigateur    : Appwrite Web SDK 29.0.0
+URL de vérification :
+https://warelance8.mkmultiservice24.workers.dev/verification.html
 
-IMPORTANT
----------
-1. Ce pack remplace l'ancienne connexion Supabase côté site.
-2. Ne supprime pas ton ancien projet Supabase pour le moment.
-3. N'ajoute aucune clé API secrète dans les fichiers du navigateur.
-4. Les modules Clients, Commandes, Relances WhatsApp et Statistiques ne sont pas encore connectés à une base de données. Ils seront développés après validation de l'authentification.
-5. Le nom du commerce est enregistré dans les préférences du compte Appwrite si la requête de mise à jour des préférences aboutit.
+IMPORTANT AVANT PUBLICATION
+---------------------------
+1. Le pack n'a pas été publié sur GitHub ni sur Cloudflare.
+2. Ne renomme pas le dépôt GitHub ni le Worker Cloudflare : les noms techniques restent WA-RELANCE8 / warelance8 pour le moment.
+3. Dans Appwrite, vérifie que l'origine Web autorisée contient exactement :
+   https://warelance8.mkmultiservice24.workers.dev
+4. Vérifie que la vérification e-mail est activée.
+5. La livraison SMS doit être configurée et opérationnelle dans Appwrite pour envoyer les codes. Des frais peuvent s'appliquer.
+6. Aucune clé API secrète ne doit être ajoutée aux fichiers HTML ou JavaScript du navigateur.
 
-Déploiement Cloudflare
-----------------------
-Téléverse les fichiers du pack dans les ressources statiques du Worker warelance.
-À la racine du dossier téléversé, les cinq fichiers doivent être visibles.
-Le fichier d'accueil doit s'appeler exactement index.html.
+PARCOURS PRÉVU
+--------------
+- Inscription avec nom, commerce, e-mail, téléphone et mot de passe.
+- Appwrite crée le compte et envoie un lien de confirmation e-mail.
+- L'utilisateur confirme l'e-mail.
+- L'utilisateur vérifie ensuite son téléphone par SMS.
+- Le site active MFA et affiche les codes de récupération une seule fois.
+- À la connexion suivante, l'utilisateur saisit son e-mail et son mot de passe, puis le code SMS.
+- Si le téléphone est perdu, un code de récupération peut être utilisé.
 
-Tests à effectuer après déploiement
------------------------------------
-A. Ouvrir https://warelance.mkmultiservice24.workers.dev/
-B. Vérifier que la page de connexion apparaît.
-C. Créer un compte de test avec une adresse e-mail à laquelle tu as accès et un mot de passe d'au moins 8 caractères.
-D. Vérifier l'arrivée sur tableau.html.
-E. Cliquer sur Déconnexion puis se reconnecter avec le même compte.
+ATTENTION — TESTS OBLIGATOIRES
+------------------------------
+Ce pack est une première implémentation à tester sur le domaine réel avant toute utilisation.
+La configuration du fournisseur SMS Appwrite, les modèles d'e-mail, les limites d'envoi,
+les redirections et le comportement MFA doivent être validés avec un compte de test.
+Ne considère pas l'authentification comme validée tant que les essais suivants ne sont pas réussis :
+A. Inscription et réception du mail.
+B. Confirmation du lien e-mail.
+C. Refus d'accès au tableau de bord tant que l'e-mail n'est pas confirmé.
+D. Enregistrement et vérification du téléphone par SMS.
+E. Activation MFA et sauvegarde des codes de récupération.
+F. Connexion normale avec code SMS.
+G. Connexion avec code de récupération.
+H. Déconnexion et refus d'accès direct au tableau de bord.
 
-Si Appwrite refuse la connexion après création, copier le message exact affiché. Ne pas créer plusieurs comptes de test en boucle.
+MODULES COMMERCIAUX
+-------------------
+Les cartes du tableau de bord sont volontairement sans chiffres fictifs.
+Les modules Clients, Produits, Commandes, Paiements, Relances WhatsApp,
+Assistant IA, Statistiques, Abonnements et Paramètres restent à construire
+et à connecter à Appwrite dans les étapes suivantes.
+
+DÉPLOIEMENT
+-----------
+Le dépôt GitHub est relié au Worker Cloudflare. Après validation des fichiers,
+nous remplacerons les fichiers du dépôt sur la branche main. Ne téléverse pas
+ce pack dans un ancien Worker différent. Attends les instructions étape par étape.

@@ -1,95 +1,22 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WA-RELANCE — Tableau de bord</title>
-<style>
-:root{--green:#14583d;--green2:#28734f;--orange:#f28c28;--bg:#f5f7f5;--text:#20332a;--muted:#829087}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-.layout{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--green);color:#fff;padding:25px 18px;flex-shrink:0}
-.brand{font-size:22px;font-weight:bold;line-height:1.4}.brand span{color:#ffa94d}.owner{color:#d0e8d9;font-size:11px;margin-top:6px}
-.menu-title{font-size:11px;color:#a9cbb8;margin:38px 10px 13px;text-transform:uppercase}
-.menu a{display:block;padding:13px 12px;color:#e4f1e9;text-decoration:none;border-radius:8px;margin-bottom:7px;font-size:14px}
-.menu a.active,.menu a:hover{background:var(--green2);color:white}.main{flex:1;min-width:0}
-.topbar{background:white;padding:20px 30px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #e9ede9}
-.topbar h2{margin:0;font-size:18px}.profile{background:#fff1e2;color:#a95c10;border-radius:30px;padding:10px 14px;font-size:12px}
-.logout{background:#f97316;color:white;padding:10px 18px;border:0;border-radius:8px;cursor:pointer}
-.content{padding:32px;max-width:1250px;margin:auto}.welcome{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;margin-bottom:28px}
-.welcome h1{margin:0 0 8px;font-size:26px}.welcome p{margin:0;color:var(--muted);font-size:14px}
-.date{color:var(--green);background:#e8f4ec;padding:11px 15px;border-radius:9px;font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:white;padding:23px;border-radius:13px;box-shadow:0 3px 15px #193d2010}
-.card-label{color:var(--muted);font-size:13px}.card-number{font-size:27px;font-weight:bold;margin:14px 0 7px;color:var(--green)}.card-note{font-size:11px;color:var(--muted)}
-.section{background:white;padding:25px;border-radius:13px;margin-top:25px}.section h3{margin-top:0}.section p{color:var(--muted);font-size:14px;line-height:1.7}
-footer{padding:25px;text-align:center;color:var(--muted);font-size:11px}
-@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.sidebar{width:205px}}
-@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:17px}.menu-title{margin-top:20px}.menu{display:flex;overflow-x:auto;gap:5px}.menu a{white-space:nowrap}.topbar{padding:17px;flex-wrap:wrap}.content{padding:20px 14px}.stats{grid-template-columns:1fr 1fr;gap:10px}.card{padding:16px}.card-number{font-size:22px}.welcome h1{font-size:21px}}
-</style>
-</head>
-<body>
-<div class="layout">
-  <aside class="sidebar">
-    <div class="brand">WA-<span>RELANCE</span></div>
-    <div class="owner">UNE APPLICATION DE<br>KONE MULTI-SERVICE</div>
-    <div class="menu-title">Menu principal</div>
-    <nav class="menu">
-      <a href="#accueil" class="active">▦ Tableau de bord</a>
-      <a href="#clients">♙ Clients</a>
-      <a href="#commandes">▤ Commandes</a>
-      <a href="#relances">◉ Relances WhatsApp</a>
-      <a href="#statistiques">▥ Statistiques</a>
-      <a href="#parametres">⚙ Paramètres</a>
-    </nav>
-  </aside>
-  <div class="main">
-    <header class="topbar">
-      <h2>Tableau de bord</h2>
-      <div class="profile" id="userLabel">Espace professionnel</div>
-      <button class="logout" id="logoutBtn" type="button">Déconnexion</button>
-    </header>
-    <main class="content" id="accueil">
-      <div class="welcome">
-        <div>
-          <h1>Bienvenue dans WA-RELANCE 👋</h1>
-          <p>Gérez votre commerce et développez vos ventes simplement.</p>
-        </div>
-        <div class="date">ESPACE PROFESSIONNEL</div>
-      </div>
-      <div class="stats">
-        <div class="card"><div class="card-label">Total des clients</div><div class="card-number">0</div><div class="card-note">Module à construire</div></div>
-        <div class="card"><div class="card-label">Commandes</div><div class="card-number" style="color:#f28c28">0</div><div class="card-note">Module à construire</div></div>
-        <div class="card"><div class="card-label">Relances</div><div class="card-number">0</div><div class="card-note">Module à construire</div></div>
-        <div class="card"><div class="card-label">Chiffre d'affaires</div><div class="card-number" style="color:#f28c28">0 FCFA</div><div class="card-note">Module à construire</div></div>
-      </div>
-      <section class="section">
-        <h3>Votre espace professionnel est prêt</h3>
-        <p>La première étape consiste à vérifier l'inscription, la connexion et la protection de votre espace par Appwrite. Les modules Clients, Commandes, Relances WhatsApp et Statistiques seront construits et connectés à la base de données dans les prochaines étapes.</p>
-      </section>
-    </main>
-    <footer>WA-RELANCE © 2026<br>Propriété de KONE MULTI-SERVICE</footer>
-  </div>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tableau de bord — RELANCIA</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="app-layout"><aside class="sidebar"><div class="brand"><span class="brand-mark">R</span> RELANCIA</div><div class="nav-label">Espace de travail</div><nav class="nav">
+<a class="active" href="tableau.html"><span class="nav-icon">▦</span>Vue d’ensemble</a>
+<a href="#clients"><span class="nav-icon">♙</span>Clients</a><a href="#produits"><span class="nav-icon">◇</span>Produits & services</a><a href="#ventes"><span class="nav-icon">▤</span>Commandes & ventes</a><a href="#paiements"><span class="nav-icon">₣</span>Paiements</a><a href="#relances"><span class="nav-icon">◉</span>Relances WhatsApp</a>
+<div class="nav-label">Pilotage</div><a href="#ia"><span class="nav-icon">✧</span>Assistant IA</a><a href="#stats"><span class="nav-icon">▥</span>Statistiques</a><a href="#abonnements"><span class="nav-icon">◎</span>Abonnements</a><a href="#parametres"><span class="nav-icon">⚙</span>Paramètres</a></nav>
+<div class="sidebar-bottom">RELANCIA · KONE MULTI-SERVICE<br>Le commerce avance, les clients reviennent.</div></aside>
+<div class="main-area"><header class="topbar"><div class="topbar-title">Vue d’ensemble</div><div class="topbar-right"><div class="user-chip" id="userLabel">Espace professionnel</div><button class="btn btn-dark" id="logoutBtn" style="padding:10px 14px;font-size:12px">Déconnexion</button></div></header>
+<main class="content"><div class="welcome"><div><div class="eyebrow">Votre activité en un regard</div><h1>Bienvenue sur RELANCIA 👋</h1><p>Le centre de pilotage de votre commerce.</p></div><div class="pill">ESPACE SÉCURISÉ</div></div>
+<div class="stats">
+<div class="stat-card"><div class="stat-top"><span>Clients enregistrés</span><span class="stat-icon">♙</span></div><div class="stat-value">—</div><div class="stat-foot">Module clients à connecter</div></div>
+<div class="stat-card"><div class="stat-top"><span>Commandes</span><span class="stat-icon">▤</span></div><div class="stat-value">—</div><div class="stat-foot">Suivi des ventes à construire</div></div>
+<div class="stat-card"><div class="stat-top"><span>Relances à effectuer</span><span class="stat-icon">◉</span></div><div class="stat-value">—</div><div class="stat-foot">Suivi WhatsApp à construire</div></div>
+<div class="stat-card"><div class="stat-top"><span>Chiffre d’affaires</span><span class="stat-icon">₣</span></div><div class="stat-value">— FCFA</div><div class="stat-foot">Calcul après connexion des ventes</div></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
-<script src="appwrite.js"></script>
+<div class="panel-grid"><section class="panel"><h3>Votre espace est sécurisé</h3><p>Votre compte est protégé par la confirmation de votre adresse e-mail et la double authentification par SMS. Les accès au tableau de bord sont contrôlés à chaque ouverture.</p><div class="notice">Cette version met en place l’identité RELANCIA et le parcours de sécurité. Les données commerciales ne sont pas encore connectées : aucun chiffre fictif n’est affiché.</div></section>
+<section class="panel"><h3>Prochaines briques</h3><p>Nous allons maintenant construire les modules commerciaux et les relier à la base de données Appwrite, en validant chaque fonction avant publication.</p><div class="module-list" style="grid-template-columns:1fr"><div class="module"><span class="stat-icon">♙</span><div><b>Gestion des clients</b><small>Fiches, recherche et historique</small></div></div><div class="module"><span class="stat-icon">▤</span><div><b>Commandes & paiements</b><small>Ventes, soldes et suivi</small></div></div><div class="module"><span class="stat-icon">◉</span><div><b>Relances WhatsApp</b><small>Messages et suivi client</small></div></div></div></section></div>
+</main><footer>© 2026 RELANCIA · Propriété de KONE MULTI-SERVICE</footer></div></div>
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script><script src="appwrite.js"></script>
 <script>
-(async function () {
-  try {
-    const user = await window.WAAppwrite.account.get();
-    document.getElementById("userLabel").textContent = user.name || user.email || "Espace professionnel";
-  } catch (_) {
-    window.location.replace("connexion.html");
-  }
-})();
-document.getElementById("logoutBtn").addEventListener("click", async function () {
-  this.disabled = true;
-  try {
-    await window.WAAppwrite.account.deleteSession({ sessionId: "current" });
-    window.location.replace("connexion.html");
-  } catch (error) {
-    alert("Déconnexion impossible : " + (error.message || "Veuillez réessayer."));
-    this.disabled = false;
-  }
-});
-</script>
-</body>
-</html>
+(async()=>{try{const user=await RELANCIA.account.get();if(!user.emailVerification){location.replace("securite.html");return;}if(!user.mfa){location.replace("securite.html");return;}document.getElementById("userLabel").textContent=user.name||user.email||"Espace professionnel";}catch(e){if(e.type==="user_more_factors_required"){location.replace("connexion.html?mfa=1");return;}location.replace("connexion.html");}})();
+document.getElementById("logoutBtn").addEventListener("click",async function(){this.disabled=true;try{await RELANCIA.account.deleteSession({sessionId:"current"});location.replace("connexion.html");}catch(e){alert("Déconnexion impossible : "+(e.message||"Réessayez."));this.disabled=false;}});
+</script></body></html>
