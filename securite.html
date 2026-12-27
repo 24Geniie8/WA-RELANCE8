@@ -1,34 +1,281 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sécurité du compte — RELANCIA</title><link rel="stylesheet" href="styles.css"></head>
-<body><main class="auth-main"><section class="auth-card" style="max-width:500px"><div class="brand" style="color:#101c35;margin-bottom:28px"><span class="brand-mark">R</span> RELANCIA</div><div class="eyebrow">Étape de protection</div><h2>Sécurisons votre compte</h2><p class="sub">L’accès au tableau de bord exige deux éléments : votre e-mail confirmé et votre téléphone vérifié.</p>
-<div id="status" class="notice">Vérification de votre compte…</div>
-<section id="emailStep" style="display:none"><h3>1. Confirmer l’adresse e-mail</h3><p class="sub">Ouvrez le message envoyé à votre adresse e-mail et cliquez sur le lien de confirmation.</p><button class="btn btn-block" id="resendEmail">Renvoyer l’e-mail de confirmation</button></section>
-<section id="phoneStep" style="display:none"><h3>2. Vérifier le téléphone</h3><p class="sub">Le numéro fourni à l’inscription sera utilisé pour les codes SMS de connexion. Vous devrez confirmer votre mot de passe pour l’enregistrer.</p>
-<div class="field"><label for="phone">Numéro de téléphone international</label><input id="phone" type="tel" placeholder="+2250700000000"></div>
-<div class="field"><label for="password">Mot de passe du compte</label><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe"></div>
-<button class="btn btn-block" id="sendPhone">Envoyer le code SMS</button>
-<div id="otpArea" style="display:none"><div class="field"><label for="otp">Code reçu par SMS</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Saisissez le code"></div><button class="btn btn-block" id="verifyPhone">Confirmer le téléphone</button><button class="btn btn-outline btn-block" id="resendSms" type="button">Renvoyer le code SMS</button><p class="hint" id="smsCooldown" aria-live="polite">Vous pouvez demander un nouvel envoi si le premier SMS n’arrive pas.</p></div>
-</section>
-<section id="enableStep" style="display:none"><h3>3. Activer la double authentification</h3><p class="sub">Votre e-mail confirmé et votre téléphone vérifié seront les deux facteurs de sécurité.</p><button class="btn btn-block" id="enableMfa">Activer la protection SMS</button></section>
-<section id="recoveryStep" style="display:none"><h3>Vos codes de récupération</h3><p class="sub">Enregistrez ces codes dans un endroit sûr. Ils ne seront affichés qu’une seule fois.</p><div id="codes" class="codes"></div><button class="btn btn-block btn-outline" id="copyCodes">Copier les codes</button><button class="btn btn-block" id="activateFinal">J’ai enregistré mes codes — activer la sécurité</button><a id="goDashboard" class="btn btn-block btn-dark" href="tableau.html" style="display:none">Accéder au tableau de bord →</a></section>
-<div id="message" class="msg" role="status"></div><div class="auth-links"><a href="connexion.html">Retour à la connexion</a></div><div class="smallprint">Ne partagez jamais vos codes SMS ni vos codes de récupération.</div></section></main>
-<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script><script src="appwrite.js"></script>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sécurité du compte — RELANCIA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="auth-main">
+  <section class="auth-card" style="max-width:500px">
+    <div class="brand" style="color:#101c35;margin-bottom:28px"><span class="brand-mark">R</span> RELANCIA</div>
+    <div class="eyebrow">Étape de protection</div>
+    <h2>Sécurisons votre compte</h2>
+    <p class="sub">L’accès au tableau de bord exige deux éléments : votre e-mail confirmé et votre téléphone vérifié.</p>
+    <div id="status" class="notice">Vérification de votre compte…</div>
+
+    <section id="emailStep" style="display:none">
+      <h3>1. Confirmer l’adresse e-mail</h3>
+      <p class="sub">Ouvrez le message envoyé à votre adresse e-mail et cliquez sur le lien de confirmation.</p>
+      <button class="btn btn-block" id="resendEmail">Renvoyer l’e-mail de confirmation</button>
+    </section>
+
+    <section id="phoneStep" style="display:none">
+      <h3>2. Vérifier le téléphone</h3>
+      <p class="sub">Le numéro fourni à l’inscription sera utilisé pour les codes SMS de connexion. Vous devrez confirmer votre mot de passe pour l’enregistrer.</p>
+      <div class="field">
+        <label for="phone">Numéro de téléphone international</label>
+        <input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2250700000000">
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe du compte</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe">
+      </div>
+      <button class="btn btn-block" id="sendPhone">Envoyer le code SMS</button>
+
+      <div id="otpArea" style="display:none">
+        <div class="field">
+          <label for="otp">Code reçu par SMS</label>
+          <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="Saisissez le code">
+        </div>
+        <button class="btn btn-block" id="verifyPhone">Confirmer le téléphone</button>
+        <button class="btn btn-outline btn-block" id="resendSms" type="button" disabled>Renvoyer le code SMS</button>
+        <p class="hint" id="smsCooldown" aria-live="polite">Vous pourrez demander un nouvel envoi après le premier essai.</p>
+      </div>
+    </section>
+
+    <section id="enableStep" style="display:none">
+      <h3>3. Activer la double authentification</h3>
+      <p class="sub">Votre e-mail confirmé et votre téléphone vérifié seront les deux facteurs de sécurité.</p>
+      <button class="btn btn-block" id="enableMfa">Activer la protection SMS</button>
+    </section>
+
+    <section id="recoveryStep" style="display:none">
+      <h3>Vos codes de récupération</h3>
+      <p class="sub">Enregistrez ces codes dans un endroit sûr. Ils ne seront affichés qu’une seule fois.</p>
+      <div id="codes" class="codes"></div>
+      <button class="btn btn-block btn-outline" id="copyCodes">Copier les codes</button>
+      <button class="btn btn-block" id="activateFinal">J’ai enregistré mes codes — activer la sécurité</button>
+      <a id="goDashboard" class="btn btn-block btn-dark" href="tableau.html" style="display:none">Accéder au tableau de bord →</a>
+    </section>
+
+    <div id="message" class="msg" role="status" aria-live="polite"></div>
+    <div class="auth-links"><a href="connexion.html">Retour à la connexion</a></div>
+    <div class="smallprint">Ne partagez jamais vos codes SMS ni vos codes de récupération.</div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+<script src="appwrite.js"></script>
 <script>
-const $=id=>document.getElementById(id),msg=$("message");let currentUser=null,smsCooldownTimer=null;
-function startSmsCooldown(seconds=30){const b=$("resendSms"),hint=$("smsCooldown");if(!b||!hint)return;let left=seconds;b.disabled=true;hint.textContent="Vous pourrez demander un autre SMS dans "+left+" seconde(s).";clearInterval(smsCooldownTimer);smsCooldownTimer=setInterval(()=>{left--;if(left<=0){clearInterval(smsCooldownTimer);b.disabled=false;hint.textContent="Vous pouvez demander un nouvel envoi si le SMS n’arrive pas.";}else{hint.textContent="Vous pourrez demander un autre SMS dans "+left+" seconde(s).";}},1000);}
-function say(t,err=false){msg.textContent=t;msg.className="msg show"+(err?" error":"");}
-async function init(){try{currentUser=await RELANCIA.account.get();if(!currentUser.emailVerification){$("status").textContent="Votre adresse e-mail n’est pas encore confirmée. Confirmez-la avant de configurer le SMS.";$("emailStep").style.display="block";return;}
-$("status").textContent="Adresse e-mail confirmée. Poursuivons avec la sécurité du téléphone.";
-const factors=await RELANCIA.account.listMfaFactors();
-if(factors.phone){if(currentUser.mfa){$("status").textContent="Votre compte est protégé. Vous pouvez accéder au tableau de bord.";$("recoveryStep").style.display="block";$("recoveryStep").querySelector("h3").textContent="Protection déjà activée";$("recoveryStep").querySelector("p").textContent="Votre double authentification est active. Vos codes de récupération ont été présentés lors de l’activation."; $("codes").style.display="none";$("copyCodes").style.display="none";return;}$("enableStep").style.display="block";return;}
-$("phoneStep").style.display="block";const prefs=await RELANCIA.account.getPrefs();$("phone").value=prefs.pending_phone||currentUser.phone||"";
-}catch(e){location.replace("connexion.html");}}
-$("resendEmail").addEventListener("click",async()=>{try{await RELANCIA.account.createVerification({url:"https://warelance8.mkmultiservice24.workers.dev/verification.html"});say("Un nouvel e-mail de confirmation a été envoyé.");}catch(e){say("Envoi impossible : "+e.message,true);}});
-$("sendPhone").addEventListener("click",async()=>{const phone=$("phone").value.replace(/\s+/g,""),password=$("password").value;if(!/^\+[1-9]\d{7,14}$/.test(phone)){say("Saisissez un numéro au format international, par exemple +2250700000000.",true);return;}if(!password){say("Saisissez votre mot de passe pour confirmer cette modification.",true);return;}
-$("sendPhone").disabled=true;try{await RELANCIA.account.updatePhone({phone,password});await RELANCIA.account.updatePrefs({prefs:{pending_phone:phone}});const r=await RELANCIA.account.createPhoneVerification();sessionStorage.setItem("relancia_phone_user",r.userId||currentUser.$id);$("otpArea").style.display="block";startSmsCooldown();say("Le code SMS a été demandé. Saisissez-le dès sa réception. Si vous ne le recevez pas, utilisez « Renvoyer le code SMS » après le délai indiqué.");}catch(e){say("Envoi du code impossible : "+(e.message||"Vérifiez le numéro et la configuration SMS Appwrite."),true);}finally{$("sendPhone").disabled=false;}});
-$("resendSms").addEventListener("click",async()=>{const b=$("resendSms");b.disabled=true;try{const r=await RELANCIA.account.createPhoneVerification();sessionStorage.setItem("relancia_phone_user",r.userId||currentUser.$id);startSmsCooldown();say("Un nouveau code SMS a été demandé. Utilisez le dernier code reçu.");}catch(e){say("Nouvel envoi impossible : "+(e.message||"Vérifiez la configuration SMS Appwrite."),true);b.disabled=false;}});
-$("verifyPhone").addEventListener("click",async()=>{const otp=$("otp").value.trim(),userId=sessionStorage.getItem("relancia_phone_user")||currentUser.$id;if(!otp){say("Saisissez le code reçu par SMS.",true);return;}try{await RELANCIA.account.updatePhoneVerification({userId,secret:otp});say("Téléphone vérifié. Activation de la double authentification…");$("phoneStep").style.display="none";$("enableStep").style.display="block";}catch(e){say("Code refusé : "+(e.message||"Vérifiez le code reçu."),true);}});
-$("enableMfa").addEventListener("click",async()=>{const b=$("enableMfa");b.disabled=true;try{const codes=await RELANCIA.account.createMfaRecoveryCodes();$("enableStep").style.display="none";$("recoveryStep").style.display="block";$("codes").textContent=(codes.recoveryCodes||[]).join("   ");if(!codes.recoveryCodes||!codes.recoveryCodes.length){$("codes").textContent="Appwrite n’a pas retourné de codes. N’activez pas la sécurité avant d’avoir résolu ce point."; $("activateFinal").disabled=true;}say("Avant l’activation, copiez et conservez vos codes de récupération. Appwrite ne les affichera plus de cette manière.");}catch(e){say("Préparation des codes impossible : "+(e.message||"Vérifiez que l’e-mail et le téléphone sont tous deux vérifiés."),true);b.disabled=false;}});
-$("activateFinal").addEventListener("click",async()=>{const b=$("activateFinal");b.disabled=true;try{await RELANCIA.account.updateMFA({mfa:true});$("codes").textContent="Codes de récupération enregistrés. La double authentification par SMS est maintenant activée.";b.style.display="none";$("copyCodes").style.display="none";$("goDashboard").style.display="inline-flex";say("Double authentification activée. Vous pouvez maintenant accéder au tableau de bord.");}catch(e){say("Activation MFA impossible : "+(e.message||"Vérifiez les facteurs vérifiés dans Appwrite."),true);b.disabled=false;}});
-$("copyCodes").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("codes").textContent);say("Codes copiés. Conservez-les dans un endroit sûr.");}catch(e){say("La copie automatique n’est pas disponible. Sélectionnez et copiez les codes manuellement.",true);}});
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const msg = $("message");
+let currentUser = null;
+let smsCooldownTimer = null;
+
+function say(text, isError = false) {
+  msg.textContent = text;
+  msg.className = "msg show" + (isError ? " error" : "");
+}
+
+function normalizePhone(value) {
+  // Retire espaces, parenthèses et tirets, sans modifier l'indicatif.
+  return value.trim().replace(/[\s().-]/g, "");
+}
+
+function startSmsCooldown(seconds = 30) {
+  const button = $("resendSms");
+  const hint = $("smsCooldown");
+  if (!button || !hint) return;
+
+  let remaining = seconds;
+  button.disabled = true;
+  hint.textContent = "Vous pourrez demander un autre SMS dans " + remaining + " seconde(s).";
+  clearInterval(smsCooldownTimer);
+
+  smsCooldownTimer = setInterval(() => {
+    remaining -= 1;
+    if (remaining <= 0) {
+      clearInterval(smsCooldownTimer);
+      button.disabled = false;
+      hint.textContent = "Vous pouvez demander un nouvel envoi si le SMS n’arrive pas.";
+    } else {
+      hint.textContent = "Vous pourrez demander un autre SMS dans " + remaining + " seconde(s).";
+    }
+  }, 1000);
+}
+
+async function init() {
+  try {
+    currentUser = await RELANCIA.account.get();
+
+    if (!currentUser.emailVerification) {
+      $("status").textContent = "Votre adresse e-mail n’est pas encore confirmée. Confirmez-la avant de configurer le SMS.";
+      $("emailStep").style.display = "block";
+      return;
+    }
+
+    $("status").textContent = "Adresse e-mail confirmée. Poursuivons avec la sécurité du téléphone.";
+
+    const factors = await RELANCIA.account.listMfaFactors();
+
+    if (factors.phone) {
+      if (currentUser.mfa) {
+        $("status").textContent = "Votre compte est protégé. Vous pouvez accéder au tableau de bord.";
+        $("recoveryStep").style.display = "block";
+        $("recoveryStep").querySelector("h3").textContent = "Protection déjà activée";
+        $("recoveryStep").querySelector("p").textContent = "Votre double authentification est active. Vos codes de récupération ont été présentés lors de l’activation.";
+        $("codes").style.display = "none";
+        $("copyCodes").style.display = "none";
+        $("activateFinal").style.display = "none";
+        $("goDashboard").style.display = "inline-flex";
+        return;
+      }
+      $("enableStep").style.display = "block";
+      return;
+    }
+
+    $("phoneStep").style.display = "block";
+    const prefs = await RELANCIA.account.getPrefs();
+    $("phone").value = prefs.pending_phone || currentUser.phone || "";
+  } catch (error) {
+    console.error("Initialisation sécurité RELANCIA :", error);
+    location.replace("connexion.html");
+  }
+}
+
+$("resendEmail").addEventListener("click", async () => {
+  try {
+    await RELANCIA.account.createVerification({
+      url: "https://warelance8.mkmultiservice24.workers.dev/verification.html"
+    });
+    say("Un nouvel e-mail de confirmation a été envoyé.");
+  } catch (error) {
+    say("Envoi impossible : " + (error.message || "Erreur inconnue."), true);
+  }
+});
+
+async function requestPhoneCode(isResend = false) {
+  const phone = normalizePhone($("phone").value);
+  const password = $("password").value;
+
+  if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
+    say("Saisissez un numéro international valide, commençant par +, avec 15 chiffres maximum au total. Exemple ivoirien : +2250700000000.", true);
+    return;
+  }
+  if (!password) {
+    say("Saisissez votre mot de passe pour confirmer cette modification.", true);
+    return;
+  }
+
+  const sendButton = $("sendPhone");
+  const resendButton = $("resendSms");
+  sendButton.disabled = true;
+  resendButton.disabled = true;
+
+  try {
+    // SDK Appwrite 29 : les paramètres sont positionnels, pas transmis dans un objet.
+    await RELANCIA.account.updatePhone(phone, password);
+
+    // updatePrefs attend directement l'objet de préférences, sans enveloppe { prefs: ... }.
+    await RELANCIA.account.updatePrefs({ pending_phone: phone });
+
+    const result = await RELANCIA.account.createPhoneVerification();
+    sessionStorage.setItem("relancia_phone_user", result.userId || currentUser.$id);
+
+    $("otpArea").style.display = "block";
+    startSmsCooldown();
+    say(isResend
+      ? "Un nouveau code SMS a été demandé. Utilisez le dernier code reçu."
+      : "Le code SMS a été demandé. Saisissez-le dès sa réception. Si vous ne le recevez pas, vous pourrez le renvoyer après le délai indiqué.");
+  } catch (error) {
+    console.error("Envoi SMS RELANCIA :", error);
+    say("Envoi du code impossible : " + (error.message || "Vérifiez le numéro et la configuration SMS Appwrite."), true);
+  } finally {
+    sendButton.disabled = false;
+    if (!$("otpArea").style.display || $("otpArea").style.display === "none") {
+      resendButton.disabled = true;
+    }
+  }
+}
+
+$("sendPhone").addEventListener("click", () => requestPhoneCode(false));
+$("resendSms").addEventListener("click", () => requestPhoneCode(true));
+
+$("verifyPhone").addEventListener("click", async () => {
+  const otp = $("otp").value.trim();
+  const userId = sessionStorage.getItem("relancia_phone_user") || currentUser.$id;
+
+  if (!otp) {
+    say("Saisissez le code reçu par SMS.", true);
+    return;
+  }
+
+  try {
+    // SDK Appwrite 29 : updatePhoneVerification(userId, secret).
+    await RELANCIA.account.updatePhoneVerification(userId, otp);
+    say("Téléphone vérifié. Activation de la double authentification…");
+    $("phoneStep").style.display = "none";
+    $("enableStep").style.display = "block";
+  } catch (error) {
+    say("Code refusé : " + (error.message || "Vérifiez le code reçu."), true);
+  }
+});
+
+$("enableMfa").addEventListener("click", async () => {
+  const button = $("enableMfa");
+  button.disabled = true;
+
+  try {
+    const result = await RELANCIA.account.createMfaRecoveryCodes();
+    const recoveryCodes = result.recoveryCodes || [];
+
+    $("enableStep").style.display = "none";
+    $("recoveryStep").style.display = "block";
+    $("codes").textContent = recoveryCodes.join("   ");
+
+    if (!recoveryCodes.length) {
+      $("codes").textContent = "Appwrite n’a pas retourné de codes. N’activez pas la sécurité avant d’avoir résolu ce point.";
+      $("activateFinal").disabled = true;
+    }
+
+    say("Avant l’activation, copiez et conservez vos codes de récupération. Appwrite ne les affichera plus de cette manière.");
+  } catch (error) {
+    say("Préparation des codes impossible : " + (error.message || "Vérifiez que l’e-mail et le téléphone sont tous deux vérifiés."), true);
+    button.disabled = false;
+  }
+});
+
+$("activateFinal").addEventListener("click", async () => {
+  const button = $("activateFinal");
+  button.disabled = true;
+
+  try {
+    await RELANCIA.account.updateMFA({ mfa: true });
+    $("codes").textContent = "Codes de récupération enregistrés. La double authentification par SMS est maintenant activée.";
+    button.style.display = "none";
+    $("copyCodes").style.display = "none";
+    $("goDashboard").style.display = "inline-flex";
+    say("Double authentification activée. Vous pouvez maintenant accéder au tableau de bord.");
+  } catch (error) {
+    say("Activation MFA impossible : " + (error.message || "Vérifiez les facteurs vérifiés dans Appwrite."), true);
+    button.disabled = false;
+  }
+});
+
+$("copyCodes").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("codes").textContent);
+    say("Codes copiés. Conservez-les dans un endroit sûr.");
+  } catch (error) {
+    say("La copie automatique n’est pas disponible. Sélectionnez et copiez les codes manuellement.", true);
+  }
+});
+
 init();
-</script></body></html>
+</script>
+</body>
+</html>
