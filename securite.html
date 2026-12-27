@@ -178,10 +178,10 @@ async function requestPhoneCode(isResend = false) {
 
   try {
     // SDK Appwrite 29 : les paramètres sont positionnels, pas transmis dans un objet.
-    await RELANCIA.account.updatePhone(phone, password);
+    await RELANCIA.account.updatePhone({ phone, password });
 
-    // updatePrefs attend directement l'objet de préférences, sans enveloppe { prefs: ... }.
-    await RELANCIA.account.updatePrefs({ pending_phone: phone });
+    // Appwrite attend les préférences dans la propriété "prefs".
+    await RELANCIA.account.updatePrefs({ prefs: { pending_phone: phone } });
 
     const result = await RELANCIA.account.createPhoneVerification();
     sessionStorage.setItem("relancia_phone_user", result.userId || currentUser.$id);
@@ -215,8 +215,8 @@ $("verifyPhone").addEventListener("click", async () => {
   }
 
   try {
-    // SDK Appwrite 29 : updatePhoneVerification(userId, secret).
-    await RELANCIA.account.updatePhoneVerification(userId, otp);
+    // SDK Appwrite 29 : les paramètres sont transmis dans un objet.
+    await RELANCIA.account.updatePhoneVerification({ userId, secret: otp });
     say("Téléphone vérifié. Activation de la double authentification…");
     $("phoneStep").style.display = "none";
     $("enableStep").style.display = "block";
