@@ -1,0 +1,43 @@
+WA-RELANCE — PREMIÈRE ÉTAPE APPWRITE
+====================================
+
+Contenu du pack
+---------------
+- index.html       : dirige vers le tableau de bord si une session existe, sinon vers la connexion.
+- connexion.html   : connexion par e-mail et mot de passe.
+- inscription.html : création du compte et ouverture de session.
+- tableau.html     : page d'accueil protégée et déconnexion.
+- appwrite.js      : configuration commune Appwrite.
+
+Configuration déjà intégrée
+----------------------------
+Project ID : 6b312236003734577119
+Endpoint   : https://fra.cloud.appwrite.io/v1
+Domaine autorisé dans Appwrite : warelance.mkmultiservice24.workers.dev
+
+Le SDK Web Appwrite est chargé depuis le CDN officiel, comme dans le guide Appwrite :
+https://appwrite.io/docs/quick-starts/web
+
+IMPORTANT
+---------
+1. Ce pack remplace l'ancienne connexion Supabase côté site.
+2. Ne supprime pas ton ancien projet Supabase pour le moment.
+3. N'ajoute aucune clé API secrète dans les fichiers du navigateur.
+4. Les modules Clients, Commandes, Relances WhatsApp et Statistiques ne sont pas encore connectés à une base de données. Ils seront développés après validation de l'authentification.
+5. Le nom du commerce est enregistré dans les préférences du compte Appwrite si la requête de mise à jour des préférences aboutit.
+
+Déploiement Cloudflare
+----------------------
+Téléverse les fichiers du pack dans les ressources statiques du Worker warelance.
+À la racine du dossier téléversé, les cinq fichiers doivent être visibles.
+Le fichier d'accueil doit s'appeler exactement index.html.
+
+Tests à effectuer après déploiement
+-----------------------------------
+A. Ouvrir https://warelance.mkmultiservice24.workers.dev/
+B. Vérifier que la page de connexion apparaît.
+C. Créer un compte de test avec une adresse e-mail à laquelle tu as accès et un mot de passe d'au moins 8 caractères.
+D. Vérifier l'arrivée sur tableau.html.
+E. Cliquer sur Déconnexion puis se reconnecter avec le même compte.
+
+Si Appwrite refuse la connexion après création, copier le message exact affiché. Ne pas créer plusieurs comptes de test en boucle.

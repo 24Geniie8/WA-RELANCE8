@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — WA-RELANCE</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#f3f7f3;font:16px Arial,sans-serif;color:#20332a}
+    .card{width:100%;max-width:430px;background:#fff;padding:32px;border-radius:16px;box-shadow:0 8px 30px #00000010}
+    h1{text-align:center;color:#14583d;margin:0 0 8px}h1 span{color:#f28c28}p{text-align:center;color:#68766e}
+    label{display:block;margin:18px 0 7px}input{width:100%;padding:13px;border:1px solid #d7dfd9;border-radius:8px;font-size:16px}
+    button{width:100%;padding:14px;margin-top:22px;border:0;border-radius:8px;background:#176b3a;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}#message{min-height:22px;font-size:14px;text-align:left;line-height:1.5}
+    a{color:#176b3a}footer{text-align:center;font-size:12px;color:#7a857e;margin-top:24px}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>WA-<span>RELANCE</span></h1>
+    <p>Connectez-vous à votre espace professionnel</p>
+    <form id="loginForm">
+      <label for="email">Adresse e-mail</label>
+      <input id="email" type="email" autocomplete="username" required placeholder="Votre adresse e-mail">
+      <label for="password">Mot de passe</label>
+      <input id="password" type="password" autocomplete="current-password" required placeholder="Votre mot de passe">
+      <button id="submitButton" type="submit">Se connecter</button>
+    </form>
+    <p id="message" role="status" aria-live="polite"></p>
+    <p>Pas encore de compte ? <a href="inscription.html">Créer mon compte</a></p>
+    <footer>© KONE MULTI-SERVICE</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/appwrite@29.0.0"></script>
+  <script src="appwrite.js"></script>
+  <script>
+    (async function () {
+      const { account } = window.WAAppwrite;
+      try {
+        await account.get();
+        window.location.replace("tableau.html");
+      } catch (_) {}
+    })();
+
+    document.getElementById("loginForm").addEventListener("submit", async function (event) {
+      event.preventDefault();
+      const button = document.getElementById("submitButton");
+      const message = document.getElementById("message");
+      button.disabled = true;
+      message.style.color = "#14583d";
+      message.textContent = "Connexion en cours...";
+      try {
+        await window.WAAppwrite.account.createEmailPasswordSession({
+          email: document.getElementById("email").value.trim(),
+          password: document.getElementById("password").value
+        });
+        message.textContent = "Connexion réussie. Ouverture de votre espace...";
+        window.location.replace("tableau.html");
+      } catch (error) {
+        message.style.color = "#b42318";
+        message.textContent = "Connexion impossible : " + (error.message || "Vérifiez vos identifiants.");
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
